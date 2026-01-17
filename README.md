@@ -1,19 +1,26 @@
 # Image2React
 
-AI-powered tool that converts UI screenshots into ready-to-use React components using Google's Gemini 2.5 Flash model.
+AI-powered tool that converts UI screenshots into ready-to-use React components.
+
+## Demo
+
+[![Screenshot](public/screenshot.png)](public/screenshot.png)
+[![Screenshot2](public/screenshot2.png)](public/screenshot2.png)
+
+<video src="public/screencast.webm" width="100%" controls></video>
 
 ## Features
 
-- 📸 Upload up to 3 UI screenshots
-- ⚙️ Configure output options:
+- Upload up to 3 UI screenshots
+- Configure output options:
     - TypeScript or JavaScript
     - Tailwind CSS or inline styles
     - Single or multiple component files
     - Include comments or not
     - Add props when applicable
-- 🎨 Light/Dark mode support
-- 📋 Copy code with one click
-- 🔄 Syntax highlighting with PrismJS
+- Light/Dark mode support
+- Copy code with one click
+- Syntax highlighting with PrismJS
 
 ## Setup
 
@@ -64,7 +71,3 @@ src/
 ├── types/           # TypeScript type definitions
 └── styles.css       # Global styles
 ```
-
-## License
-
-MIT
