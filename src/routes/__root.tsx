@@ -1,7 +1,5 @@
 import {Toaster} from "@/components/ui/sonner";
-import {TanStackDevtools} from "@tanstack/react-devtools";
 import {HeadContent, Scripts, createRootRoute} from "@tanstack/react-router";
-import {TanStackRouterDevtoolsPanel} from "@tanstack/react-router-devtools";
 
 import appCss from "../styles.css?url";
 
@@ -57,7 +55,7 @@ function RootDocument({children}: {children: React.ReactNode}) {
 			<body>
 				{children}
 				<Toaster />
-				<TanStackDevtools
+				{/* <TanStackDevtools
 					config={{
 						position: "bottom-right",
 					}}
@@ -67,7 +65,7 @@ function RootDocument({children}: {children: React.ReactNode}) {
 							render: <TanStackRouterDevtoolsPanel />,
 						},
 					]}
-				/>
+				/> */}
 				<Scripts />
 			</body>
 		</html>

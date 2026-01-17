@@ -2,7 +2,7 @@ import {Button} from "@/components/ui/button";
 import {Card} from "@/components/ui/card";
 import type {ImageFile} from "@/types";
 import {Image as ImageIcon, Upload, X} from "lucide-react";
-import {useRef} from "react";
+import {useEffect, useRef} from "react";
 
 interface ImageUploadProps {
 	images: ImageFile[];
@@ -55,6 +55,30 @@ export function ImageUpload({images, onImagesChange}: ImageUploadProps) {
 		e.preventDefault();
 	};
 
+	useEffect(() => {
+		const handlePaste = (e: ClipboardEvent) => {
+			if (e.clipboardData?.files?.length) {
+				const files = e.clipboardData.files;
+				// Check if any file is an image
+				let hasImage = false;
+				for (let i = 0; i < files.length; i++) {
+					if (files[i].type.startsWith("image/")) {
+						hasImage = true;
+						break;
+					}
+				}
+
+				if (hasImage) {
+					e.preventDefault();
+					handleFileSelect(files);
+				}
+			}
+		};
+
+		window.addEventListener("paste", handlePaste);
+		return () => window.removeEventListener("paste", handlePaste);
+	}, [images, onImagesChange]);
+
 	return (
 		<div className="space-y-4">
 			<input
@@ -77,7 +101,7 @@ export function ImageUpload({images, onImagesChange}: ImageUploadProps) {
 							<Upload className="h-6 w-6 text-primary" />
 						</div>
 						<p className="text-sm font-medium text-foreground">
-							Drag & drop images or click to upload
+							Drag & drop, paste or click to upload images
 						</p>
 						<p className="text-xs text-muted-foreground mt-1">
 							Upload up to {3 - images.length} more image

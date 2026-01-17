@@ -24,7 +24,7 @@ export function buildPrompt(options: ConversionOptions): string {
 		: "Keep all code in a single file, even if there are multiple logical components.";
 
 	const propsGuidance = addPropsIfAvailable
-		? "If a component has obvious dynamic data (like text, images, colors that would change), add props for them. If everything looks static, don't force props."
+		? "If a component has obvious dynamic data (like text, images, colors, list.map() that would change), add props for them."
 		: "Make components fully static with hardcoded values. Do not add any props.";
 
 	const commentsGuidance = includeComments

@@ -156,7 +156,7 @@ function App() {
 							)}
 
 							{activeTab === "result" && (
-								<div className="min-h-[400px]">
+								<div className="h-[500px]">
 									{isLoading ? (
 										<Card className="shadow-soft h-full">
 											<CardContent className="flex flex-col items-center justify-center h-[400px] text-center">
