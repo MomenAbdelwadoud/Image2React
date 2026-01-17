@@ -8,10 +8,6 @@ AI-powered tool that converts UI screenshots into ready-to-use React components.
 [![Screenshot2](public/screenshot2.png)](public/screenshot2.png)
 
 
-## Demo
-
-<video src="public/screencast.webm" width="100%" controls></video>
-
 ## Features
 
 - Upload up to 3 UI screenshots
